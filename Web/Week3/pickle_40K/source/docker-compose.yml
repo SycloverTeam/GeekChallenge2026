@@ -1,0 +1,11 @@
+name: pickle-40k
+
+services:
+  pickle_40k:
+    build: .
+    image: geek2026/pickle_40k:latest
+    ports:
+      - "10083:10083"
+    environment:
+      PORT: "10083"
+      FLAG: "${FLAG:-SYC{local_dynamic_flag_for_test}}"

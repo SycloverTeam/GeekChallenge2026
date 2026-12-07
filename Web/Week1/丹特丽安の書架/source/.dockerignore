@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!php.ini
+!start.sh
+!web/
+!web/**

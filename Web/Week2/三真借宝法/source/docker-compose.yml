@@ -1,0 +1,11 @@
+services:
+  sanzhen-borrow-treasure:
+    build: .
+    container_name: sanzhen-borrow-treasure
+    ports:
+      - "18097:10082"
+    environment:
+      PORT: "10082"
+      BOT_BASE_URL: "http://127.0.0.1:10082"
+      FLAG: "SYC{San_Zhen_Jie_Bao_CSP_JSONP}"
+    restart: unless-stopped

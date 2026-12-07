@@ -1,0 +1,11 @@
+# Development-only files that must not end up inside the runtime image.
+.env.example
+.gitignore
+docker-compose.yml
+Dockerfile
+docker/
+
+# The published deployment artefact: the repository itself is shipped next to
+# the web root, so it has to stay in the build context.
+!.git
+!.git/**

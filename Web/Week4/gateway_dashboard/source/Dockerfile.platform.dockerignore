@@ -1,0 +1,25 @@
+# Build context hygiene for the single-container platform image.
+#
+# The answer (exp/), the author documentation and the development compose files
+# never travel into the image, and the full local repository is left out on
+# purpose: the leak is published through gateway/publish/gitobjects.tgz.
+
+**/__pycache__
+**/*.pyc
+
+gateway/.git
+gateway/.env.example
+gateway/.dockerignore
+gateway/.gitignore
+gateway/Dockerfile
+gateway/docker-compose.yml
+
+exp/
+build/
+README.md
+writeup.md
+UPLOAD_PLATFORM.md
+platform-selfcheck.ps1
+Dockerfile.platform.dockerignore
+docker-compose.yml
+.env.example

@@ -1,0 +1,98 @@
+name: gateway-dashboard
+
+# The access gateway is the only service published to players. The session
+# service, the console database and the internal reporting service all stay on
+# the compose network.
+
+services:
+  gateway:
+    build: ./gateway
+    image: geek2026/gateway_dashboard_gateway:1.0.0
+    container_name: gateway_dashboard_gateway
+    environment:
+      # Shipped deployments read the secret from the process environment; the
+      # local development file is no longer part of the tree.
+      GATEWAY_SECRET: gw_7f3a91c25e8b4d60a1c93f7e2b845d1e
+      # The console talks to the internal session service.
+      DASHBOARD_UPSTREAM: http://studio-api:80
+    ports:
+      - "18082:80"
+    depends_on:
+      studio-api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  studio-api:
+    build: ./studio-api
+    image: geek2026/gateway_dashboard_studio_api:1.0.0
+    container_name: gateway_dashboard_studio_api
+    environment:
+      APP_DB_HOST: pg-app
+      APP_DB_PORT: "5432"
+      APP_DB_NAME: console
+      APP_DB_USER: console
+      APP_DB_PASS: ${CONSOLE_DB_PASS:-console_pw_2026}
+    depends_on:
+      pg-app:
+        condition: service_healthy
+      flagd:
+        condition: service_healthy
+      pgbootstrap:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "php", "-r", "$$s=@fsockopen('127.0.0.1',80); exit($$s ? 0 : 1);"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # Internal reporting service. No ports are published and the flag is only
+  # ever held in this process' environment.
+  flagd:
+    build: ./flagd
+    image: geek2026/gateway_dashboard_flagd:1.0.0
+    container_name: gateway_dashboard_flagd
+    environment:
+      FLAG: ${FLAG:-SYC{local_development_flag}}
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2).status == 200 else 1)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  pgbootstrap:
+    image: postgres:16-alpine
+    container_name: gateway_dashboard_bootstrap
+    environment:
+      APP_DB: console
+      APP_USER: console
+      APP_PASSWORD: ${CONSOLE_DB_PASS:-console_pw_2026}
+    volumes:
+      - ./db:/db:ro
+    entrypoint: ["/bin/bash", "/db/bootstrap.sh"]
+    depends_on:
+      pg-app:
+        condition: service_healthy
+    restart: "no"
+
+  pg-app:
+    image: postgres:16-alpine
+    container_name: gateway_dashboard_pg_app
+    environment:
+      POSTGRES_DB: console
+      POSTGRES_USER: console
+      POSTGRES_PASSWORD: ${CONSOLE_DB_PASS:-console_pw_2026}
+    volumes:
+      - pg_app_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U console -d console"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  pg_app_data:

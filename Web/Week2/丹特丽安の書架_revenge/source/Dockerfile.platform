@@ -1,0 +1,47 @@
+FROM mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b AS mysql-runtime
+
+FROM php:8.2-apache@sha256:2029ac2c39fab54d7d8abe6c9108068b8593de1e8cede79ce00d15f7aa895e37
+
+# Preserve the original MySQL engine without shipping a second OS or mysqlsh.
+COPY --from=mysql-runtime /usr/sbin/mysqld /usr/sbin/mysqld
+COPY --from=mysql-runtime /usr/lib64/mysql/ /usr/lib64/mysql/
+COPY --from=mysql-runtime /usr/lib64/libaio.so.1.0.1 /usr/lib64/mysql/private/libaio.so.1
+COPY --from=mysql-runtime /usr/share/mysql-8.0/ /usr/share/mysql-8.0/
+
+RUN set -eux; \
+    docker-php-ext-install -j"$(nproc)" mysqli; \
+    ! ldd /usr/sbin/mysqld | grep 'not found'; \
+    mysqld --no-defaults --version; \
+    groupadd --system mysql; \
+    useradd --system --gid mysql --home-dir /var/lib/mysql --shell /usr/sbin/nologin mysql; \
+    mkdir -p /var/lib/mysql /run/mysqld /var/log/mysql; \
+    chown -R mysql:mysql /var/lib/mysql /run/mysqld /var/log/mysql; \
+    printf '%s\n' 'ServerName localhost' > /etc/apache2/conf-available/platform-servername.conf; \
+    a2enconf platform-servername; \
+    printf '%s\n' '<IfModule mpm_prefork_module>' 'StartServers 2' 'MinSpareServers 1' 'MaxSpareServers 3' 'MaxRequestWorkers 16' 'MaxConnectionsPerChild 1000' '</IfModule>' > /etc/apache2/conf-available/platform-workers.conf; \
+    a2enconf platform-workers
+
+ENV DB_HOST=127.0.0.1 \
+    DB_NAME=syclover \
+    DB_USER=reader \
+    DB_PASS=reader_pw_5f2c9a \
+    DB_ROOT_USER=root \
+    DB_ROOT_PASS=root_9d1e4b7a
+
+COPY php.ini /usr/local/etc/php/conf.d/challenge.ini
+COPY web/ /var/www/html/
+COPY db/init.sql /opt/dantalian/init.sql
+COPY platform/ /opt/dantalian/
+
+RUN set -eux; \
+    chown -R root:root /var/www/html /opt/dantalian; \
+    chmod -R 755 /var/www/html; \
+    chmod 700 /opt/dantalian; \
+    sed -i 's/\r$//' /opt/dantalian/start.sh; \
+    chmod 700 /opt/dantalian/start.sh; \
+    chmod 600 /opt/dantalian/*.php /opt/dantalian/init.sql
+
+EXPOSE 80
+STOPSIGNAL SIGTERM
+HEALTHCHECK --interval=10s --timeout=5s --start-period=90s --retries=3 CMD ["php", "/opt/dantalian/check.php"]
+CMD ["/bin/bash", "/opt/dantalian/start.sh"]

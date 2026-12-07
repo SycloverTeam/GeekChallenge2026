@@ -1,0 +1,83 @@
+# Single-container build for the competition platform.
+#
+# docker-compose.yml is the development shape (four services, one published
+# port). The platform only accepts a single image tag with one exposed HTTP
+# port, so this image packs the same four moving parts into one container:
+#
+#   :10086            gateway      (the only port the platform publishes)
+#   127.0.0.1:8081     studio-api   (session service)
+#   127.0.0.1:8080     flagd        (internal reporting service)
+#   127.0.0.1:5432     postgresql   (console database)
+#
+# The gameplay is identical: the same leak, the same signature gate, the same
+# injection, the same SSRF target name. See UPLOAD_PLATFORM.md.
+
+FROM php:8.2-apache@sha256:2029ac2c39fab54d7d8abe6c9108068b8593de1e8cede79ce00d15f7aa895e37
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# postgresql gives us a real server inside the image; the Debian package would
+# normally try to start a cluster through the init system, which does not exist
+# here, so service starts are refused during the install.
+RUN set -eux; \
+    printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d; \
+    chmod +x /usr/sbin/policy-rc.d; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        postgresql postgresql-client libpq-dev python3 supervisor; \
+    rm -f /usr/sbin/policy-rc.d; \
+    docker-php-ext-install pdo_pgsql; \
+    a2enmod rewrite headers; \
+    rm -rf /var/lib/apt/lists/*
+
+# Internal listener for the session service. The platform publishes port 10086
+# only, and this socket is bound to loopback on top of that.
+RUN sed -i 's/^Listen 80$/Listen 10086/' /etc/apache2/ports.conf \
+    && printf '%s\n' 'Listen 127.0.0.1:8081' > /etc/apache2/conf-available/platform-internal.conf \
+    && a2enconf platform-internal
+
+COPY platform/apache-platform.conf /etc/apache2/sites-available/gateway-dashboard.conf
+RUN a2dissite 000-default >/dev/null && a2ensite gateway-dashboard >/dev/null
+
+# Gateway: front controller, application code and the published deployment
+# artefact unpacked back into the web root. The application directory lives
+# *inside* the web root because the front controller requires it relative to
+# its own location - the same layout the compose image uses.
+COPY gateway/public/ /opt/gateway/public/
+COPY gateway/app/ /opt/gateway/public/app/
+COPY gateway/views/ /opt/gateway/public/views/
+COPY gateway/publish/gitobjects.tgz /tmp/gitobjects.tgz
+RUN tar -xzf /tmp/gitobjects.tgz -C /opt/gateway/public/ \
+    && rm -f /tmp/gitobjects.tgz \
+    && chown -R www-data:www-data /opt/gateway/public/.git
+
+# Internal session service, same reasoning.
+COPY studio-api/public/ /opt/studio/public/
+COPY studio-api/app/ /opt/studio/public/app/
+
+# Internal flag service and the shared database bootstrap.
+COPY flagd/server.py /opt/flagd/server.py
+COPY db/bootstrap.sh /opt/db/bootstrap.sh
+COPY platform/ /opt/platform/
+
+# Everything the services need to find each other. FLAG is deliberately NOT set
+# here: the platform injects it per instance and the entrypoint refuses to start
+# without it.
+ENV DASHBOARD_UPSTREAM=http://127.0.0.1:8081 \
+    GATEWAY_SECRET=gw_7f3a91c25e8b4d60a1c93f7e2b845d1e \
+    APP_DB_HOST=127.0.0.1 \
+    APP_DB_PORT=5432 \
+    APP_DB_NAME=console \
+    APP_DB_USER=console \
+    APP_DB_PASS=console_pw_2026 \
+    FLAGD_BIND=127.0.0.1 \
+    FLAGD_PORT=8080
+
+RUN set -eux; \
+    chmod +x /opt/platform/*.sh /opt/db/bootstrap.sh; \
+    install -d -o postgres -g postgres /var/lib/postgresql/data /var/run/postgresql
+
+EXPOSE 10086
+STOPSIGNAL SIGTERM
+HEALTHCHECK --interval=10s --timeout=5s --start-period=60s --retries=6 CMD ["/opt/platform/healthcheck.sh"]
+CMD ["/opt/platform/entrypoint.sh"]

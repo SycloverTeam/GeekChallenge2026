@@ -1,0 +1,10 @@
+*
+!Dockerfile.platform
+!Dockerfile.platform.dockerignore
+!php.ini
+!web/
+!web/**
+!db/
+!db/init.sql
+!platform/
+!platform/**

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% set current_page = "home" %}
+{% block content %}
+<section class="view active" data-view="home" aria-labelledby="home-title">
+        <div class="command-hero">
+          <div class="hero-copy">
+            <div class="overline">IN SERVICE OF THE IMPERIUM</div>
+            <h1 id="home-title">远征，由此继续。</h1>
+            <div class="hero-en">IMPERIAL DISPATCH</div>
+            <p class="hero-description">帝国行政部远征舰队调度终端。<br>签发圣令，封存航线，将秩序送往群星。</p>
+            <div class="hero-actions"><a class="button gold" href="/export" data-route="export">领取调度令<span class="arrow">↗</span></a><a class="text-link" href="/import" data-route="import">提交封存件<span class="arrow">→</span></a></div>
+          </div>
+          <div class="tactical" aria-label="可交互的远征星区示意图">
+            <span class="map-edge">STRATEGIC HOLO / 03</span>
+            <svg class="star-map" viewBox="0 0 600 350" preserveAspectRatio="none" aria-hidden="true">
+              <defs><radialGradient id="mapglow"><stop stop-color="#486271" stop-opacity=".12"/><stop offset="1" stop-color="#486271" stop-opacity="0"/></radialGradient><linearGradient id="scanfill" x1="0" x2="1"><stop stop-color="#88a9bb" stop-opacity="0"/><stop offset="1" stop-color="#88a9bb" stop-opacity=".035"/></linearGradient></defs>
+              <circle cx="310" cy="172" r="164" fill="url(#mapglow)"/>
+              <g class="map-grid"><path d="M50 40H570M50 92H570M50 144H570M50 196H570M50 248H570M50 300H570M102 25V320M154 25V320M206 25V320M258 25V320M310 25V320M362 25V320M414 25V320M466 25V320M518 25V320"/></g>
+              <g><ellipse class="orbit" cx="310" cy="172" rx="215" ry="135" transform="rotate(-14 310 172)"/><ellipse class="orbit orbit-major" cx="310" cy="172" rx="168" ry="106" transform="rotate(-14 310 172)"/><ellipse class="orbit" cx="310" cy="172" rx="114" ry="70" transform="rotate(-14 310 172)"/><ellipse class="orbit" cx="310" cy="172" rx="64" ry="40" transform="rotate(-14 310 172)"/></g>
+              <g class="scanner"><path d="M310 172 435 87A152 152 0 0 0 445 104Z" fill="url(#scanfill)"/><line x1="310" y1="172" x2="435" y2="87"/></g>
+              <path class="map-route" d="M310 172 407 87 443 152 515 248M310 172 236 244 129 198"/><path class="route-flow" d="M129 198 236 244 310 172 407 87 443 152 515 248"/>
+              <g fill="#7390a2"><circle cx="129" cy="198" r="2"/><circle cx="236" cy="244" r="2"/><circle cx="443" cy="152" r="2"/><circle cx="187" cy="98" r="1.5"/><circle cx="471" cy="54" r="1.5"/><circle cx="536" cy="191" r="1.5"/><circle cx="270" cy="47" r="1.5"/><circle cx="340" cy="288" r="1.5"/></g>
+              <path class="map-cross" d="M292 172h10m16 0h10m-18-18v10m0 16v10"/>
+              <text class="map-label map-gold-label" x="302" y="202">SEGMENTUM SOLAR</text><text class="map-label" x="419" y="82">OBSCURUS</text><text class="map-label" x="469" y="271">ULTIMA</text><text class="map-label" x="93" y="220">PHAROS IX</text>
+              <g class="fleet-ship" transform="translate(225 133) rotate(-24)"><path d="m-24 0 18-7 3-15 6-5 3 20 18 7-18 6-3 16-6-5-3-11Z"/><path d="M-23 0h42M0-20V12"/></g>
+              <g class="fleet-ship" transform="translate(429 223) rotate(-24) scale(.55)"><path d="m-24 0 18-7 3-15 6-5 3 20 18 7-18 6-3 16-6-5-3-11Z"/></g>
+              <path d="M75 46V31h15M545 31h15v15M75 297v15h15M545 312h15v-15" stroke="#758895" stroke-width=".8" fill="none" opacity=".5"/>
+            </svg>
+            <div class="sector-buttons"><button class="sector solar" data-sector="SOLAR" aria-label="查看太阳星域" aria-pressed="true"></button><button class="sector obscurus" data-sector="OBSCURUS" aria-label="查看朦胧星域" aria-pressed="false"></button><button class="sector ultima" data-sector="ULTIMA" aria-label="查看极限星域" aria-pressed="false"></button></div>
+            <div class="map-caption">ACTIVE SECTOR <span id="active-sector">/ SOLAR</span></div><div class="map-scale">100 LY</div>
+          </div>
+        </div>
+        <div class="operations-title"><h2>调度操作</h2><span>SELECT COMMAND / 01—03</span></div>
+        <div class="operations">
+          <a class="operation" href="/export" data-route="export"><div class="op-top"><span class="op-number">01 / ISSUE</span><svg class="icon" aria-hidden="true"><use href="#i-export"/></svg></div><h3>领取调度令</h3><div class="op-bottom"><p>签发新的远征编制与封存序列</p><span class="arrow">↗</span></div></a>
+          <a class="operation" href="/import" data-route="import" style="--accent:var(--red)"><div class="op-top"><span class="op-number">02 / VALIDATE</span><svg class="icon" aria-hidden="true"><use href="#i-import"/></svg></div><h3>提交封存件</h3><div class="op-bottom"><p>将圣令交由机仆读取与核验</p><span class="arrow">↗</span></div></a>
+          <a class="operation" href="/#api" data-route="api" style="--accent:var(--cyan)"><div class="op-top"><span class="op-number">03 / INTERFACE</span><svg class="icon" aria-hidden="true"><use href="#i-api"/></svg></div><h3>终端接口</h3><div class="op-bottom"><p>访问调度接口与公开档案</p><span class="arrow">↗</span></div></a>
+        </div>
+      </section>
+{% endblock %}

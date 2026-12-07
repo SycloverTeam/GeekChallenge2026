@@ -1,0 +1,12 @@
+name: shuzhijintou
+
+services:
+  web:
+    build: .
+    image: geek2026/shuzhijintou:1.0.0
+    container_name: shuzhijintou_web
+    environment:
+      FLAG: ${FLAG:-}
+    ports:
+      - "18081:80"
+    restart: unless-stopped

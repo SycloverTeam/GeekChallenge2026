@@ -1,0 +1,4 @@
+Servitor notice:
+
+Only registered relics may be loaded by the dispatch terminal.
+Fragments recovered from old crusade archives are synchronized when their state is restored.

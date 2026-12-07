@@ -1,0 +1,8 @@
+Administratum archive index: expedition dispatch terminal
+
+Registered public record:
+- public/edict_format.txt
+- public/servitor_notice.txt
+
+The machine spirit resolves archive names relative to its vault.
+Unauthorized relic types are rejected before activation.

@@ -1,0 +1,46 @@
+﻿name: sjsql
+
+services:
+  web:
+    build: .
+    image: geek2026/sjsql:1.0.0
+    container_name: sjsql
+    environment:
+      DB_HOST: db
+      DB_NAME: syclover
+      DB_USER: reader
+      DB_PASS: "reader_pw_5f2c9a"
+      DB_ROOT_USER: root
+      DB_ROOT_PASS: "root_9d1e4b7a"
+      FLAG: ${FLAG:-SYC{87a85cb0-56de-4d7d-8a4a-1f4c71b8f985}}
+    ports:
+      - "18083:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: sjsql_db
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: "root_9d1e4b7a"
+      MYSQL_DATABASE: syclover
+      MYSQL_USER: reader
+      MYSQL_PASSWORD: "reader_pw_5f2c9a"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -proot_9d1e4b7a --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  db_data:
