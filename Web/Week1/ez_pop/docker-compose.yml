@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  php_challenge:
+    build: .
+    container_name: ctf_php709_deser
+    ports:
+      - "8956:80"
+    restart: always
