@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>hyw工业 - 人才招聘系统 V2</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 0; }
+        .container { max-width: 800px; margin: 50px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .scenario { background-color: #e8f4f8; padding: 15px; border-left: 5px solid #3498db; margin-bottom: 20px; font-size: 14px; line-height: 1.6; }
+        .upload-form { text-align: center; margin: 30px 0; border: 2px dashed #ccc; padding: 40px; border-radius: 8px; transition: border-color 0.3s;}
+        .upload-form:hover { border-color: #3498db; }
+        input[type="file"] { display: none; }
+        .file-label { background: #3498db; color: white; padding: 10px 20px; border-radius: 4px; cursor: pointer; transition: background 0.3s; }
+        .file-label:hover { background: #2980b9; }
+        #file-name { display: block; margin-top: 15px; font-style: italic; color: #666; }
+        input[type="submit"] { margin-top: 20px; background: #2ecc71; color: white; border: none; padding: 10px 30px; border-radius: 4px; cursor: pointer; font-size: 16px; transition: background 0.3s;}
+        input[type="submit"]:hover { background: #27ae60; }
+        .error { color: #e74c3c; font-weight: bold; text-align: center; margin: 15px 0; padding: 10px; background-color: #fadbd8; border-radius: 4px;}
+        .result-box { background: #2c3e50; color: #ecf0f1; padding: 20px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; font-family: monospace; margin-top: 20px; border-left: 5px solid #e67e22;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>hyw工业 - 简历极速索引系统</h1>
+        
+        <div class="scenario">
+            <strong>HR 部门 V2 更新公告：</strong><br>
+            之前提取全文太慢了！为了进一步提升效率，我们重新编写了架构。现在系统<strong>只会读取您简历文档的“元数据”</strong>来进行快速建档。请确保您的 <b>.docx</b> 简历属性填写正确。<br>
+            <span style="color: #7f8c8d; font-size: 12px;"><i></i></span>
+        </div>
+
+        <form class="upload-form" method="post" enctype="multipart/form-data">
+            <label class="file-label" for="file-upload">选择简历文件 (.docx)</label>
+            <input type="file" id="file-upload" name="file" accept=".docx" onchange="document.getElementById('file-name').textContent = '已选择文件：' + this.files[0].name">
+            <span id="file-name">未选择任何文件</span>
+            <br>
+            <input type="submit" value="提取元数据">
+        </form>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if extracted_text is not none %}
+        <h3>建档结果：</h3>
+        <div class="result-box">{{ extracted_text }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
