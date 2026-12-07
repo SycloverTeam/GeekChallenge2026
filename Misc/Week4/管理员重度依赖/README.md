@@ -4,7 +4,7 @@
 - 方向：Misc
 - 周次：Week4
 - 题目入口: [needy-admin-overdose](./needy-admin-overdose/)
-- 附件: [attachments](./attachments.zip)
+- 附件: [attachments-v4](./attachments-v4.zip)
 - 题解: [solve](./solve/)
 
 ## 题目说明
