@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "bits": 7,
+  "modifiers": [
+    {
+      "id": 0,
+      "name": "原料紧缩",
+      "risk": 2,
+      "xi": 5000,
+      "supply": { "Ferrium Ore": -10 }
+    },
+    {
+      "id": 1,
+      "name": "高产指标",
+      "risk": 3,
+      "xi": 8000,
+      "minRate": { "Sewage": 30 }
+    },
+    {
+      "id": 2,
+      "name": "配给转换",
+      "risk": 1,
+      "xi": 3000,
+      "supply": { "Clean Water": 165, "Cuprium Ore": -54 }
+    },
+    {
+      "id": 3,
+      "name": "工艺强化",
+      "risk": 1,
+      "xi": 3000,
+      "coef": [
+        { "material": "Cuprium", "chain": 29, "delta": 6 },
+        { "material": "Clean Water", "chain": 29, "delta": -15 }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "单链限速",
+      "risk": 2,
+      "xi": 6000,
+      "maxLambda": 1
+    },
+    {
+      "id": 5,
+      "name": "链路精简",
+      "risk": 2,
+      "xi": 3000,
+      "maxChains": 5
+    },
+    {
+      "id": 6,
+      "name": "工艺增益",
+      "risk": 2,
+      "xi": 8000,
+      "minRate": { "Xiranite Effluent": 30 }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "@needy/zk",
+  "private": true,
+  "type": "module",
+  "dependencies": { "snarkjs": "^0.7.6" }
+}

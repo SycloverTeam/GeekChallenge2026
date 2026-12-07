@@ -1,0 +1,10 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+solc = "0.8.28"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+evm_version = "cancun"
+remappings = ["contracts/=src/", "v4-official/=src/v4-official/", "solmate/=src/v4-official/vendor/solmate/"]

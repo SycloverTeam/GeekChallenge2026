@@ -1,0 +1,12 @@
+services:
+  challenge:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      FLAG: ${FLAG:?set FLAG}
+      UUID: ${UUID:-}
+      CHALLENGE_ID: ${CHALLENGE_ID:-geek2026-local}
+      INSTANCE_ID: ${INSTANCE_ID:-geek2026}

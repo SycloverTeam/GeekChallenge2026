@@ -1,0 +1,10 @@
+{
+  "name": "needy-admin-overdose",
+  "private": true,
+  "packageManager": "pnpm@10.34.7",
+  "scripts": {
+    "build": "pnpm --filter @needy/contracts build && pnpm --filter @needy/web build",
+    "test": "pnpm --filter @needy/contracts test && pnpm --filter @needy/web test:src",
+    "check:lock": "python3 tools/check-lock.py"
+  }
+}

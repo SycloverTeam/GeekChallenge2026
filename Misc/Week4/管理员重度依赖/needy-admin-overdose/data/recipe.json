@@ -1,0 +1,128 @@
+{
+  "name": "Xiranite-v2-simple",
+  "treeDepth": 12,
+  "materials": [
+    {"name": "Ferrium Ore",        "rate": 30},
+    {"name": "Yazhen",             "rate": 60},
+    {"name": "Buckflower",         "rate": 30},
+    {"name": "Sandleaf",           "rate": 30},
+    {"name": "Cuprium Ore",        "rate": 180},
+    {"name": "Inergen",            "rate": 90},
+    {"name": "Clean Water",        "rate": 330},
+    {"name": "Precipitation Acid", "rate": 30}
+  ],
+  "chains": [
+    {"inputs": {"Sewage": 30}, "outputs": {}},
+    {"inputs": {"Xiranite Effluent": 30}, "outputs": {}},
+    {"inputs": {"Inert Xiranite Effluent": 30}, "outputs": {}},
+
+    {"inputs": {"Precipitation Acid": 30, "Xiragen": 6}, "outputs": {"Acridgen": 30}},
+    {"inputs": {"Acridgen": 30, "Xiragen": 6}, "outputs": {"Precipitation Acid": 30}},
+    
+    {"inputs": {"Ferrium Ore": 30}, "outputs": {"Ferrium": 30}},
+    {"inputs": {"Ferrium": 30}, "outputs": {"Ferrium Powder": 30}},
+
+    {"inputs": {"Yazhen": 30},  "outputs": {"Carbon": 60}},
+    {"inputs": {"Buckflower": 30},  "outputs": {"Carbon": 30}},
+    {"inputs": {"Sandleaf": 30},  "outputs": {"Carbon": 30}},
+    {"inputs": {"Sandleaf": 30}, "outputs": {"Sandleaf Powder": 90}},
+    {"inputs": {"Carbon": 30},  "outputs": {"Carbon Powder": 60}},
+    {"inputs": {"Carbon Powder": 60, "Sandleaf Powder": 30},  "outputs": {"Dense Carbon Powder": 30}},
+    {"inputs": {"Dense Carbon Powder": 30},  "outputs": {"Stabilized Carbon": 30}},
+    {"inputs": {"Stabilized Carbon": 60, "Clean Water": 30},  "outputs": {"Xiranite": 30}},
+    {"inputs": {"Carbon": 30, "Clean Water": 30, "Inergen": 6},  "outputs": {"Xiranite": 30}},
+    
+    {"inputs": {"Xiranite": 30, "Clean Water": 30}, "outputs": {"Liquid Xiranite": 30}},
+    {"inputs": {"Xiranite": 30, "Xiragen": 6}, "outputs": {"Xiragen": 30}},
+    {"inputs": {"Xiragen": 36}, "outputs": {"Xiranite": 30}},
+    {"inputs": {"Xiragen": 30, "Liquid Xiranite": 6}, "outputs": {"Liquid Xiranite": 30}},
+    {"inputs": {"Liquid Xiranite": 36}, "outputs": {"Xiragen": 30}},
+
+    {"inputs": {"Liquid Xiranite": 30, "Sewage": 30}, "outputs": {"Xiranite Effluent": 30, "Inert Xiranite Effluent": 30}},
+    {"inputs": {"Inert Xiranite Effluent": 120}, "outputs": {"Xiranite Effluent": 30, "Clean Water": 30}},
+    {"inputs": {"Xiranite": 60, "Xiranite Effluent": 30}, "outputs": {"Heavy Xiranite": 6}},
+
+    {"inputs": {"Heavy Xiranite": 30, "Precipitation Acid": 30}, "outputs": {"Liquid Heavy Xiranite": 30}},
+    {"inputs": {"Heavy Xiranite": 12, "Xiragen": 6}, "outputs": {"Heavy Xiragen": 30}},
+    {"inputs": {"Heavy Xiragen": 30, "Liquid Xiranite": 6}, "outputs": {"Liquid Heavy Xiranite": 12}},
+    {"inputs": {"Heavy Xiragen": 30, "Xiragen": 6}, "outputs": {"Heavy Xiranite": 12}},
+    {"inputs": {"Liquid Heavy Xiranite": 12, "Liquid Xiranite": 6}, "outputs": {"Heavy Xiragen": 30}},
+
+    {"inputs": {"Cuprium Ore": 30, "Clean Water": 30}, "outputs": {"Cuprium": 30, "Sewage": 30}},
+    {"inputs": {"Cuprium": 30}, "outputs": {"Cuprium Powder": 30}},
+    {"inputs": {"Cuprium Powder": 30, "Precipitation Acid": 30}, "outputs": {"Cuprium Solution": 30}},
+    {"inputs": {"Cuprium Solution": 120}, "outputs": {"Hetonite Solution": 30, "Precipitation Acid": 30}},
+    
+    {"inputs": {"Cuprium": 60, "Xiragen": 6}, "outputs": {"Cuprium Gas": 30}},
+    {"inputs": {"Cuprium Solution": 60, "Liquid Xiranite": 6}, "outputs": {"Cuprium Gas": 30}},
+    {"inputs": {"Cuprium Gas": 30, "Xiragen": 6}, "outputs": {"Cuprium": 60}},
+    {"inputs": {"Cuprium Gas": 30, "Liquid Xiranite": 6}, "outputs": {"Cuprium Solution": 60}},
+
+    {"inputs": {"Cuprium": 60, "Inergen": 30}, "outputs": {"Cuprium Canister": 30}},
+    {"inputs": {"Cuprium Canister": 30, "Xiranite": 30}, "outputs": {"Separator Core": 60}},
+    {"inputs": {"Separator Core": 30, "Xiragen": 60, "Inergen": 6}, "outputs": {"Heavy Xiragen": 30}},
+    {"inputs": {"Separator Core": 30, "Cuprium Gas": 60, "Inergen": 6}, "outputs": {"Hetonite Gas": 60}},
+    {"inputs": {"Separator Core": 60, "Xiragen": 60}, "outputs": {"Heavy Xiragen": 30}},
+    {"inputs": {"Separator Core": 60, "Cuprium Gas": 60}, "outputs": {"Hetonite Gas": 60}},
+
+    {"inputs": {"Hetonite": 30, "Xiragen": 6}, "outputs": {"Hetonite Gas": 60}},
+    {"inputs": {"Hetonite Solution": 60, "Ferrium Powder": 30}, "outputs": {"Hetonite": 30, "Sewage": 30}},
+    {"inputs": {"Hetonite Solution": 30, "Liquid Xiranite": 6}, "outputs": {"Hetonite Gas": 30}},
+    {"inputs": {"Hetonite Gas": 30, "Liquid Xiranite": 6}, "outputs": {"Hetonite Solution": 30}},
+    {"inputs": {"Hetonite Gas": 60, "Xiragen": 6}, "outputs": {"Hetonite": 30}},
+
+    {"inputs": {"Hetonite Gas": 60, "Xiragen": 30, "Acridgen": 6}, "outputs": {"Pyrrolite Gas": 30}},
+    
+    {"inputs": {"Pyrrolite Gas": 30, "Xiragen": 6}, "outputs": {"Pyrrolite": 30}},
+    {"inputs": {"Pyrrolite": 30, "Xiragen": 6}, "outputs": {"Pyrrolite Gas": 30}},
+    
+    {"inputs": {"Pyrrolite": 30}, "outputs": {"Pyrrolite Part": 6}},
+    {"inputs": {"Pyrrolite Part": 6, "Heavy Xiragen": 12}, "outputs": {"Pyrrolite Component": 6}}
+  ],
+  "products": [
+    {"item": "Ferrium Ore", "name": "蓝铁矿"},
+    {"item": "Ferrium", "name": "蓝铁块"},
+    {"item": "Ferrium Powder", "name": "蓝铁粉末"},
+
+    {"item": "Yazhen", "name": "芽针"},
+    {"item": "Buckflower", "name": "荞花"},
+    {"item": "Sandleaf", "name": "砂叶"},
+    {"item": "Sandleaf Powder", "name": "砂叶粉末"},
+    {"item": "Carbon", "name": "碳块"},
+    {"item": "Carbon Powder", "name": "碳粉末"},
+    {"item": "Dense Carbon Powder", "name": "致密碳粉末"},
+    {"item": "Stabilized Carbon", "name": "稳定碳块"},
+
+    {"item": "Clean Water", "name": "清水"},
+    {"item": "Precipitation Acid", "name": "沉积酸"},
+    {"item": "Sewage", "name": "污水", "targetRate": 0},
+    {"item": "Acridgen", "name": "酸气"},
+    {"item": "Inergen", "name": "惰气"},
+    
+    {"item": "Xiranite", "name": "息壤"},
+    {"item": "Liquid Xiranite", "name": "液化息壤"},
+    {"item": "Xiragen", "name": "息壤气"},
+    {"item": "Xiranite Effluent", "name": "壤晶废液", "targetRate": 0},
+    {"item": "Inert Xiranite Effluent", "name": "惰性壤晶废液", "targetRate": 0},
+    {"item": "Heavy Xiranite", "name": "重息壤"},
+    {"item": "Liquid Heavy Xiranite", "name": "液化重息壤"},
+    {"item": "Heavy Xiragen", "name": "重息壤气"},
+    
+    {"item": "Cuprium Ore", "name": "赤铜矿"},
+    {"item":"Cuprium", "name": "赤铜块"},
+    {"item": "Cuprium Powder", "name": "赤铜粉末"},
+    {"item": "Cuprium Solution", "name": "赤铜溶液"},
+    {"item": "Cuprium Gas", "name": "气态赤铜"},
+    {"item": "Cuprium Canister", "name": "赤铜耐压罐"},
+    {"item": "Separator Core", "name": "分离芯"},
+
+    {"item": "Hetonite", "name": "赫铜块"},
+    {"item": "Hetonite Solution", "name": "赫铜溶液"},
+    {"item":"Hetonite Gas", "name": "气态赫铜"},
+
+    {"item": "Pyrrolite", "name": "灼铜块"},
+    {"item": "Pyrrolite Gas", "name": "气态灼铜"},
+    {"item": "Pyrrolite Part", "name": "赫铜零件"},
+    {"item": "Pyrrolite Component", "name": "赫铜装备原件", "targetRate": 6}    
+  ]
+}

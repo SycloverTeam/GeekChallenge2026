@@ -1,0 +1,18 @@
+.git
+.history
+.remember
+.superpowers
+.vscode
+node_modules
+**/node_modules
+apps/web/dist
+ctf
+packages/zk/build
+packages/zk/.bin
+packages/contracts/out
+packages/contracts/cache
+# 测试夹具含攻击载荷，不能进入构建上下文（否则 forge build 会把它们编译进 out/）
+packages/contracts/test
+**/__pycache__
+*.pyc
+.venv
