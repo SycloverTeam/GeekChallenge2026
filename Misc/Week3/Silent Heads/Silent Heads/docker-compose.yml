@@ -1,0 +1,20 @@
+services:
+  silent-heads:
+    build: .
+    image: geek2026/silent-heads:1.0.0
+    ports:
+      - "${HOST_PORT:-18080}:10081"
+    environment:
+      FLAG: "${FLAG:?set FLAG to the platform-provided dynamic flag}"
+      INSTANCE_SECRET: "${INSTANCE_SECRET:-}"
+      TEAM_ID: "${TEAM_ID:-}"
+      ALLOW_TEAM_TOKEN: "${ALLOW_TEAM_TOKEN:-0}"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    cpus: 1.0

@@ -1,0 +1,8 @@
+# 构建上下文就是题目根目录：只保留运行时必需的文件。
+# 出题工具、样例导出、文档都不进镜像。
+*
+!app.py
+!simulator.py
+!verifier.py
+!ui.html
+!requirements.txt

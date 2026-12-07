@@ -1,0 +1,15 @@
+<|role_start|>system
+You are a multimodal audit assistant. Answer the user's query from the image.
+<|role_end|>
+<|role_start|>user
+<|vision_start|>[encoded image tokens]<|vision_end|>
+[semantic query text]
+<|role_end|>
+<|role_start|>assistant
+
+Functional classification used by the audit node:
+
+- Role markers, separators, and all structural tokens are SYS.
+- Encoded image tokens are VIS.
+- Only semantic query text is USR.
+
