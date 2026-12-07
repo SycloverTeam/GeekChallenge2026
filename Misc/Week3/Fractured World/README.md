@@ -2,7 +2,7 @@
 
 - 出题人：victifa
 - 方向：Misc
-- 周次：Week4
+- 周次：Week3
 - 原始附件: [attachment.zip](./attachment.zip)
 - 题解: [solve](./solve/)
 
