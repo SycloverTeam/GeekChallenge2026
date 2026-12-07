@@ -1,0 +1,14 @@
+{
+  "0xfd88b00a6cb1e2e34048a05f185814ba0bc14213": {
+    "balance": "0x0",
+    "nonce": 1,
+    "codeHash": "0x6d4b1ea8c6e4e58d702702b8e14f755d559f30fc0bdb32e015c88261b2016841",
+    "storageRoot": "0x2ac212d652a7532b04ed977a02a3cee6f07bf4c98c4dd26e4c3469c063e255c3"
+  },
+  "0xf7cb3717faad1c9b7e9fcb7c0aac7a31cb0bd912": {
+    "balance": "0x0",
+    "nonce": 0,
+    "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+    "storageRoot": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}
