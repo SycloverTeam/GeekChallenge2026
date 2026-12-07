@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}救援便签 // 保卫玉米{% endblock %}
+{% block body_class %}scene kitchen-page join-page{% endblock %}
+{% block chef_state %}CORNGUARD{% endblock %}
+{% block order_state %}WAITING{% endblock %}
+{% block device_state %}NONE{% endblock %}
+{% block content %}
+<section class="game-screen join-scene" aria-labelledby="join-title">
+  <div class="fridge-scene">
+    <div class="fridge-door">
+      <div class="handle"></div>
+      <div class="photo-card"><span></span></div>
+      <div class="apron">RESCUE<br>CREW</div>
+      <img class="corn-sprite relieved mini" src="{{ url_for('static', filename='assets/corn-chef.webp') }}" alt="穿着厨师围裙的小玉米">
+    </div>
+    <div class="magnet red"></div>
+    <div class="magnet green"></div>
+    <div class="paper-slip">
+      <p class="eyebrow">CHEF RECOGNIZED</p>
+      <h1 id="join-title">冰箱门上的救援便签</h1>
+      <p>厨房已经认出你是 cornguard。下一张救援便签要送到 /join，回执上只写 action=join。</p>
+      <div class="task-grid">
+        <div><span>CHEF CODE</span><b>cornguard</b></div>
+        <div><span>ORDER</span><b>emergency rescue</b></div>
+        <div><span>SEND TO</span><b>/join</b></div>
+        <div><span>STATUS</span><b>WAITING</b></div>
+      </div>
+      <div class="request-card inline">
+        <span>RESCUE ORDER</span>
+        <dl>
+          <div><dt>送到</dt><dd>/join</dd></div>
+          <div><dt>METHOD</dt><dd>POST</dd></div>
+          <div><dt>回执</dt><dd>action=join</dd></div>
+        </dl>
+      </div>
+      {% if error %}
+      <div class="scene-error">
+        <b>ORDER NOT ACCEPTED</b>
+        <span>{{ error }}</span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

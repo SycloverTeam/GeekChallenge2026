@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}爆米花危机 // 保卫玉米{% endblock %}
+{% block body_class %}scene kitchen-page game-page{% endblock %}
+{% block chef_state %}CORNGUARD{% endblock %}
+{% block order_state %}COOLING{% endblock %}
+{% block device_state %}VERIFIED{% endblock %}
+{% block content %}
+<section class="game-screen rescue-game" aria-label="厨房降温防线">
+  <div class="game-hud">
+    <div><span>HEAT ROUND</span><strong id="wave">-- / --</strong></div>
+    <div><span>MISSION</span><strong>SAVE THE LITTLE CORN</strong></div>
+    <div class="ready-dot"><i></i> NOZZLE READY</div>
+  </div>
+  <div class="play-layout">
+    <div class="battlefield kitchen-board" id="battlefield">
+      <div class="board-tiles" aria-hidden="true"></div>
+      <div class="cooler-nozzle" aria-hidden="true"><i></i></div>
+      <div class="danger-route" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="board-label"><span>AUTO KITCHEN</span> cooling lane armed</div>
+      <div class="heat-meter" aria-hidden="true"><i>safe</i><i>warm</i><i>hot</i><i>pop</i></div>
+      <div class="core-unit">
+        <div class="unit-tag">CORN</div>
+        <img class="corn-sprite hero armed" src="{{ url_for('static', filename='assets/corn-ready.webp') }}" alt="准备使用冷却喷头的小玉米">
+        <span>别变爆米花</span>
+      </div>
+      <div class="shot" id="shot"></div>
+      <div class="enemy-unit" id="enemyUnit">
+        <div class="unit-tag">DANGER</div>
+        <div class="enemy-frame"><div id="enemyArt" class="hazard-art idle" aria-hidden="true"></div></div>
+        <span id="enemyName">等待危险源</span>
+      </div>
+    </div>
+    <aside class="target-panel">
+      <span>DANGER DETAIL</span>
+      <h2 id="hpLabel">危险源未锁定</h2>
+      <div class="hp-read"><strong id="hpText">-- / --</strong><i>HEAT</i></div>
+      <div class="hp-track"><div id="hpFill"></div></div>
+      <dl>
+        <div><dt>TEMP</dt><dd id="armorText">UNKNOWN</dd></div>
+        <div><dt>DISTANCE</dt><dd id="moveText">--%</dd></div>
+        <div><dt>RISK</dt><dd id="threatText">WAITING</dd></div>
+        <div><dt>TOOL</dt><dd>COOLING NOZZLE</dd></div>
+      </dl>
+    </aside>
+  </div>
+  <div class="fire-console">
+    <div class="combat-log" id="combatLog"><span>SYSTEM</span> 小玉米正在加热台上求救。冷却喷头待机。</div>
+    <div class="controls">
+      <button class="command-button deploy" id="startButton"><small>PREP</small><span>接管救援台</span></button>
+      <button class="command-button fire" id="fireButton" disabled><small>COOL · POWER {{ default_damage }}</small><span>发射冷却泡泡</span></button>
+    </div>
+  </div>
+  <div class="flag-output hidden" id="flagOutput">
+    <span>CORN SAVED</span><b>FLAG ACQUIRED / 小玉米没有变成爆米花</b>
+    <code id="flagText"></code>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='game.js') }}"></script>{% endblock %}

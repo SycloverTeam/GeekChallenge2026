@@ -1,0 +1,22 @@
+﻿name: account-center
+
+services:
+  account-center:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: account-center
+    ports:
+      - "18100:80"
+    environment:
+      FLAG: "${FLAG:-ctfplus{local_development_flag}}"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "php -r 'exit(@file_get_contents(\"http://127.0.0.1/\") === false ? 1 : 0);'"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    # 注意：不要加 no-new-privileges —— 它会让 setuid 失效，/readflag 读不到 /flag，
+    # 第 6 段直接变成"空响应"，整题不可解。
+    # 也不要加 cap_drop: ALL（同上，setuid 需要）。

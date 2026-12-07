@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.git/
+*.md
+solve.py
+*.zip
+
+# 运行期产物，不进镜像
+data/
+storage/
+app/data/
+app/storage/
+app/vendor/
+
+# 部署文件不进镜像（Dockerfile 自己就是从 docker/ 读的）
+deploy/

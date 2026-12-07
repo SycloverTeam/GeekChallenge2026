@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff4d8">
+  <title>{% block title %}CORN RESCUE{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}scene{% endblock %}">
+  <div class="kitchen-pattern" aria-hidden="true"></div>
+  <header class="kitchen-header" aria-label="玉米救援系统">
+    <a class="brand" href="{{ url_for('gate') }}" aria-label="返回厨房入口">
+      <span>CORN RESCUE</span>
+      <b>KITCHEN</b>
+    </a>
+    <dl class="status-board">
+      <div><dt>CHEF</dt><dd>{% block chef_state %}UNKNOWN{% endblock %}</dd></div>
+      <div><dt>ORDER</dt><dd>{% block order_state %}NONE{% endblock %}</dd></div>
+      <div><dt>DEVICE</dt><dd>{% block device_state %}NONE{% endblock %}</dd></div>
+      <div><dt>KITCHEN-LINK</dt><dd class="online">ONLINE</dd></div>
+    </dl>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

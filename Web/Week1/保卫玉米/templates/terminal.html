@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}厨房终端 // 保卫玉米{% endblock %}
+{% block body_class %}scene kitchen-page terminal-page{% endblock %}
+{% block chef_state %}CORNGUARD{% endblock %}
+{% block order_state %}ACCEPTED{% endblock %}
+{% block device_state %}UNTRUSTED{% endblock %}
+{% block content %}
+<section class="game-screen terminal-scene" aria-labelledby="terminal-title">
+  <div class="terminal-counter">
+    <div class="counter-sink"><i></i></div>
+    <div class="control-tablet">
+      <div class="tablet-lights"><i></i><i></i><i></i></div>
+      <div class="tablet-screen">
+        <p class="eyebrow">DEVICE NOT TRUSTED</p>
+        <h1 id="terminal-title">冷却喷头拒绝普通浏览器</h1>
+        <pre>> chef .............. CORNGUARD
+> rescue_order ...... accepted
+> current_device .... general browser
+> required_device ... Corn Terminal
+> nozzle_control .... locked</pre>
+      </div>
+      <div class="tablet-buttons"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <img class="corn-sprite skeptical" src="{{ url_for('static', filename='assets/corn-suspect.webp') }}" alt="怀疑设备的小玉米">
+    <aside class="request-card ua">
+      <span>ACCEPTED DEVICE</span>
+      <code>Corn Terminal</code>
+      <p>冷却喷头只接受厨房专用终端。普通浏览器不能直接碰这套设备。</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

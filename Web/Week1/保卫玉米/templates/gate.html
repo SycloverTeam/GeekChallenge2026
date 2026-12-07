@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}厨房接入 // 保卫玉米{% endblock %}
+{% block body_class %}scene kitchen-page gate-page{% endblock %}
+{% block chef_state %}UNKNOWN{% endblock %}
+{% block order_state %}NONE{% endblock %}
+{% block device_state %}NONE{% endblock %}
+{% block content %}
+<section class="game-screen gate-scene" aria-labelledby="gate-title">
+  <div class="kitchen-set">
+    <div class="upper-cabinet left"></div>
+    <div class="upper-cabinet right"></div>
+    <div class="range-hood"><span></span></div>
+    <div class="oven">
+      <div class="oven-window"></div>
+      <i></i><i></i><i></i>
+    </div>
+    <div class="counter"></div>
+    <div class="cutting-board"></div>
+    <div class="toast-bubbles" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <img class="corn-sprite panic" src="{{ url_for('static', filename='assets/corn-help.webp') }}" alt="小玉米举着 HELP 牌求救">
+
+    <div class="scene-copy">
+      <p class="eyebrow">VISITOR UNKNOWN</p>
+      <h1 id="gate-title">小玉米被自动厨房盯上了</h1>
+      <p>加热台把它识别成待处理食材。只有登记为厨师，才能向厨房救援台发出接入请求。</p>
+    </div>
+
+    <aside class="request-card">
+      <span>CHEF CHECK-IN</span>
+      <dl>
+        <div><dt>COUNTER</dt><dd>/</dd></div>
+        <div><dt>METHOD</dt><dd>GET</dd></div>
+        <div><dt>name</dt><dd>cornguard</dd></div>
+      </dl>
+      {% if error %}
+      <div class="scene-error">
+        <b>ACCESS DENIED</b>
+        <span>{{ error }}</span>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+﻿name: garlic-private-server
+
+services:
+  garlic-server:
+    build: .
+    container_name: garlic-private-server
+    ports:
+      - "18086:3000"
+    environment:
+      FLAG: "${FLAG:-SYC{local_development_flag}}"
+      NODE_ENV: production
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

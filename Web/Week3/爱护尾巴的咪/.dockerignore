@@ -1,0 +1,7 @@
+.git
+.idea
+tests
+solve_expected.py
+WP*
+README*
+*.zip

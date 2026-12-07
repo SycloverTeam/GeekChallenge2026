@@ -1,0 +1,11 @@
+name: ezphp
+
+services:
+  web:
+    build: .
+    container_name: ctf_ezphp
+    ports:
+      - "18085:80"
+    environment:
+      FLAG: "${FLAG:-SYC{local_dynamic_flag_for_test}}"
+    restart: always

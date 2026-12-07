@@ -1,0 +1,19 @@
+﻿name: ghost-cat
+
+services:
+  ghost-cat:
+    build: .
+    container_name: ghost-cat
+    ports:
+      - "18084:8080"
+      - "8009:8009"
+    environment:
+      FLAG: "${FLAG:-SYC{local_dynamic_flag_for_test}}"
+      GHOSTCAT_WHISKER: "${GHOSTCAT_WHISKER:-}"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "java -version >/dev/null 2>&1 && test -f /opt/tomcat/webapps/ROOT.war"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 8s

@@ -1,0 +1,14 @@
+{
+  "name": "garlic-private-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CTF challenge: weak JWT and nested prototype pollution",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "4.21.2",
+    "jsonwebtoken": "9.0.2"
+  }
+}

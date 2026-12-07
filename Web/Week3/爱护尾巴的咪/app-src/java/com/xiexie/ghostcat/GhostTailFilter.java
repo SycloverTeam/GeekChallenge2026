@@ -1,0 +1,53 @@
+package com.xiexie.ghostcat;
+
+import javax.servlet.*;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class GhostTailFilter implements Filter {
+    private void notFound(HttpServletResponse response) throws IOException {
+        response.sendError(HttpServletResponse.SC_NOT_FOUND);
+    }
+
+    @Override
+    public void doFilter(ServletRequest raw, ServletResponse output, FilterChain chain)
+            throws IOException, ServletException {
+        HttpServletRequest request = (HttpServletRequest) raw;
+        String tailMark = (String) request.getAttribute("ghostcat.tail");
+        String purrMark = (String) request.getAttribute("ghostcat.purr");
+        if (tailMark == null || purrMark == null) {
+            notFound((HttpServletResponse) output);
+            return;
+        }
+        try {
+            byte[] tail = Base64.getDecoder().decode(tailMark);
+            if (!Crypto.equalsHex(Crypto.md5Hex(tail), purrMark)) {
+                notFound((HttpServletResponse) output);
+                return;
+            }
+            if (!"awake".equals(readTail(tail).get("mood"))) {
+                notFound((HttpServletResponse) output);
+                return;
+            }
+        } catch (IllegalArgumentException error) {
+            notFound((HttpServletResponse) output);
+            return;
+        }
+        chain.doFilter(raw, output);
+    }
+
+    private Map<String, String> readTail(byte[] raw) {
+        Map<String, String> values = new LinkedHashMap<>();
+        String text = new String(raw, StandardCharsets.ISO_8859_1);
+        for (String item : text.split("&")) {
+            String[] pair = item.split("=", 2);
+            if (pair.length == 2) values.put(pair[0], pair[1]);
+        }
+        return values;
+    }
+}

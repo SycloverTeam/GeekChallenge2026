@@ -1,0 +1,7 @@
+.git
+.idea
+tests
+WP*
+*.zip
+__pycache__
+ezphp-test-cookie.txt

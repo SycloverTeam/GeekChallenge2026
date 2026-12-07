@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}404 // 错误厨房{% endblock %}
+{% block body_class %}scene kitchen-page lost-page{% endblock %}
+{% block chef_state %}LOST{% endblock %}
+{% block order_state %}VOID{% endblock %}
+{% block device_state %}LOST{% endblock %}
+{% block content %}
+<section class="game-screen lost-scene" aria-labelledby="lost-title">
+  <div class="cabinet-corner">
+    <div class="base-cabinet"><i></i><i></i></div>
+    <div class="dust-line"></div>
+    <img class="corn-sprite lost mini" src="{{ url_for('static', filename='assets/corn-lost.webp') }}" alt="迷路的小玉米">
+    <div class="wrong-note">
+      <p class="eyebrow">COUNTER NOT FOUND</p>
+      <h1 id="lost-title">这不是小玉米的厨房</h1>
+      <p>小玉米滚到了橱柜下面。这个台面没有接入厨房救援台。</p>
+      <a class="return-link" href="{{ url_for('gate') }}"><span>←</span> BACK TO KITCHEN</a>
+    </div>
+    <div class="lost-code" aria-hidden="true">404</div>
+  </div>
+</section>
+{% endblock %}
