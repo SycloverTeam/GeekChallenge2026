@@ -1,0 +1,11 @@
+{
+  "original_sha256": "7f68e39ddc7d9edb82741c30630a0b5a0f6696956cb76d86a1d5877709fd0ac0",
+  "modified_sha256": "8ba79494d623a590d0c6aaa939448eb67915b65fd035a6bc518791eb75ef3860",
+  "changed_original_instruction_rva": "0x2864",
+  "entry_check_rva": "0x4c010",
+  "trampoline_rva": "0x4f000",
+  "check_return_rva": "0x4f015",
+  "original_key_ready_rva": "0x79ea",
+  "original_stage2_rva": "0x27f0",
+  "note": "Same supplied PE; stage2 detour plus new code section and PE metadata."
+}

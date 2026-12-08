@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY server.py /app/server.py
+COPY entrypoint.sh /app/entrypoint.sh
+RUN chmod 755 /app/entrypoint.sh
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 HOST=0.0.0.0 PORT=12345 FLAG_ENV_NAME=SYC_FLAG FLAG_WRAP=SYC GENERATE_DYNAMIC_FLAG=1
+USER 10001:10001
+EXPOSE 12345/tcp
+ENTRYPOINT ["/app/entrypoint.sh"]

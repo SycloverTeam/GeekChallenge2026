@@ -1,0 +1,11 @@
+Pak Encryptor v2.0
+
+Recover the 32-byte key and the custom AES implementation from PakUnpacker.exe.
+The supplied flag.png.pak is an encrypted resource; decrypt it offline after
+you understand the encryptor. The program accepts exactly 64 hexadecimal key
+characters and encrypts files with a non-standard AES-256-ECB profile with two
+non-zero internal tweaks:
+
+  PakUnpacker.exe --encrypt <input_file> <output_file>
+
+The executable exits when common Frida instrumentation markers are present.

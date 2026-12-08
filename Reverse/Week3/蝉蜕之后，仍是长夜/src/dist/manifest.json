@@ -1,0 +1,12 @@
+{
+  "stage_size": 12288,
+  "plain_crc32": "365eb72e",
+  "damaged_cipher_crc32": "c7b3d622",
+  "repair_mode": "whole_ciphertext_lcg_xor",
+  "transformed_byte_count": 12288,
+  "fault_state": "c17f3a29",
+  "fault_mul": "3d",
+  "fault_add": "a7",
+  "nonce": "91e4a76b",
+  "stage_key": "0721"
+}

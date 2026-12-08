@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!Dockerfile.scratch
+!server.py
+!entrypoint.sh
+!server_static
+!launcher_static

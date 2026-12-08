@@ -1,0 +1,10 @@
+build/
+dist/
+__pycache__/
+*.pyc
+.env
+save.dat
+save.dat.*
+save_v3.dat
+save_v3.dat.*
+backups/

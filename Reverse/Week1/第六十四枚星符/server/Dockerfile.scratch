@@ -1,0 +1,8 @@
+FROM scratch
+
+COPY server_static /server
+COPY launcher_static /launcher
+ENV HOST=0.0.0.0 PORT=12345 FLAG_ENV_NAME=SYC_FLAG FLAG_WRAP=SYC GENERATE_DYNAMIC_FLAG=1
+USER 10001:10001
+EXPOSE 12345/tcp
+ENTRYPOINT ["/launcher"]

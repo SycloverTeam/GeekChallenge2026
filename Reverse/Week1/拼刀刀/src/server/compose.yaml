@@ -1,0 +1,13 @@
+services:
+  kandao:
+    build: .
+    ports:
+      - "8888:8888"
+    environment:
+      SYC_FLAG: ${SYC_FLAG:?Set SYC_FLAG to the platform-provided token}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 128m
+    restart: unless-stopped
