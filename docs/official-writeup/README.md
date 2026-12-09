@@ -1,8 +1,6 @@
 # 第十七届极客大挑战官方 Writeup
 
-来源：[飞书原文](https://h0lm2pyudgf.feishu.cn/wiki/LuuVweNlaiRzlRkMuVqcSVcWnyl)。归档日期：2026 年 12 月 8 日。
-
-根据飞书原生 Markdown 导出包整理，按方向拆分以便在 GitHub 阅读。正文、题名拼写与代码保留原导出内容，图片统一存放于 `assets/`。
+图片统一存放于 `assets/`
 
 [返回仓库首页](../../README.md)
 
@@ -185,17 +183,6 @@
 - [消失的美味旅途](misc.md#challenge-86)
 - [管理员重度依赖](misc.md#challenge-103)
 
-## 来源校验
-
-原始导出包文件名：`第十七届极客大挑战官方Writeup.zip`。
-
-原始 ZIP SHA256：
-
-```text
-ec963649d1e904f59bb730a4af2be942821aa936ccf6866c4125eb6f105f521c
-```
-
-原始 Markdown SHA256：
 
 ```text
 fc88c26fdd6208ba82f8f36eb4007c8a89ac1ecffa453c275699bb18dbd47a8a
