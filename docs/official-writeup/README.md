@@ -182,8 +182,3 @@
 - [韩漫领域大神](misc.md#challenge-93)
 - [消失的美味旅途](misc.md#challenge-86)
 - [管理员重度依赖](misc.md#challenge-103)
-
-
-```text
-fc88c26fdd6208ba82f8f36eb4007c8a89ac1ecffa453c275699bb18dbd47a8a
-```
