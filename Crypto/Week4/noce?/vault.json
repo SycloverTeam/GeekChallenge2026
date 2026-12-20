@@ -1,0 +1,7 @@
+{
+  "iv": "00112233445566778899aabb",
+  "aad": "kgm-vault",
+  "ct": "8f7f37c9062f4d0c6b9f223d38a9cfd4d0b7784e18d2d995b64e0499e3feab9ba94043241120dd",
+  "tag": "ae3f01eb600719c7695a9b22a21d633a",
+  "kdf": "HKDF-SHA256(ikm=H, salt=b'', info=b'kgm-vault-v1') -> 32 bytes"
+}
