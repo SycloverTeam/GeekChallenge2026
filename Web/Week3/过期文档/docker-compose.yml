@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    ports:
+      - "18000:8000"
+    environment:
+      - JWT_SECRET=Syc_g1t_hist0ry_2026

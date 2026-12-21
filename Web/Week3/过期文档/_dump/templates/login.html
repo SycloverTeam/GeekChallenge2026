@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="auth-card">
+    <h2>登录</h2>
+    {% if registered %}<div class="msg success">注册成功，请登录</div>{% endif %}
+    {% if error %}<div class="msg error">{{ error }}</div>{% endif %}
+    <form method="POST" action="/login">
+      <div class="field">
+        <label>用户名</label>
+        <input name="username" type="text" placeholder="username" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input name="password" type="password" placeholder="password">
+      </div>
+      <button type="submit" class="btn btn-block">登录</button>
+    </form>
+    <p class="switch"><a href="/register">没有账号？注册</a></p>
+  </div>
+</body>
+</html>

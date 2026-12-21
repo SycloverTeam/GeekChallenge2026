@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="panel">
+    <h2>资源抓取</h2>
+    <div class="field">
+      <label>URL</label>
+      <input id="url" class="mono" type="text" placeholder="gopher://...">
+    </div>
+    <button class="btn" onclick="doFetch()">抓取</button>
+    <pre id="result" class="result mono"></pre>
+  </div>
+
+  <script>
+    async function doFetch() {
+      const u = document.getElementById('url').value;
+      const res = document.getElementById('result');
+      const r = await fetch('/admin/fetch?url=' + encodeURIComponent(u));
+      const text = await r.text();
+      res.classList.add('show');
+      res.textContent = text;
+    }
+  </script>
+</body>
+</html>

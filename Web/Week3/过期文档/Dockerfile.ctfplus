@@ -1,0 +1,15 @@
+# 平台适配层：apt 源在本机网络下连不通（fake-IP 198.18.0.47），无法用 Dockerfile 从零重建，
+# 故直接基于已构建好的 gitredis-web:latest（内容 == 原 Dockerfile 产物）替换 entrypoint。
+# 构建：docker build -f Dockerfile.ctfplus -t 432hzrain/gitredis:latest .
+FROM gitredis-web:latest
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+# 与镜像内泄露的 .git 历史（.env: JWT_SECRET=Syc_g1t_hist0ry_2026）保持一致，
+# 否则回落到 app.py 的 dev 默认值、泄露的 secret 伪造 token 会失效。平台可覆盖。
+ENV JWT_SECRET=Syc_g1t_hist0ry_2026
+
+EXPOSE 80
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["gunicorn", "-w", "1", "-b", "0.0.0.0:80", "app:app"]
