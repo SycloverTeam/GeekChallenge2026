@@ -1,0 +1,80 @@
+const puppeteer = require('puppeteer-core');
+
+const BASE = process.env.BASE_DOMAIN || '127.0.0.1.sslip.io';
+// ctf+ 单域多端口时 start.sh 直接给出 app 站地址（80 端口那台）；旧形态回退 app.<base>
+const APP = process.env.APP_URL || `http://app.${BASE}`;
+const ADMIN_PASS = process.env.ADMIN_PASS || 'admin_secret_pw';
+const WEB = process.env.WEB_URL || 'http://web';
+const CHROME = process.env.CHROME_PATH || '/usr/bin/chromium';
+
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+async function login(page) {
+  // 同源 fetch 登录：headless 下 type+click 提交表单不稳，改成直接打接口。
+  // 服务端仍按 SameSite=Strict 下发 session，考点不变。
+  await page.goto(`${APP}/`, { waitUntil: 'domcontentloaded', timeout: 20000 });
+  for (let i = 0; i < 2; i++) {
+    const who = await page.evaluate(async (pw) => {
+      await fetch('/login', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'username=admin&password=' + encodeURIComponent(pw),
+      });
+      const r = await fetch('/api/me', { credentials: 'include' });
+      const d = await r.json();
+      return d.user;
+    }, ADMIN_PASS);
+    console.log('[bot] login as:', who);
+    if (who === 'admin') return true;
+    await sleep(500);
+  }
+  return false;
+}
+
+async function visit(url) {
+  const browser = await puppeteer.launch({
+    executablePath: CHROME,
+    // 内存只有 1.8G，尽量压低 Chromium 的占用
+    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage',
+           '--disable-gpu', '--single-process', '--no-zygote',
+           '--disable-extensions', '--disable-background-networking']
+  });
+  const page = await browser.newPage();
+  try {
+    // ① 先登录 admin，拿到 SameSite=Strict 的 cookie
+    if (!await login(page)) {
+      console.log('[bot] login failed, still visiting:', url);
+    }
+
+    // ② 访问提交过来的 URL（会触发 XSS）
+    await page.goto(url, { timeout: 20000 });
+    await sleep(5000);
+  } catch (e) {
+    console.log('[bot] visit error:', e.message);
+  } finally {
+    await browser.close();
+  }
+}
+
+async function main() {
+  console.log('[bot] 启动，轮询报告队列...');
+  while (true) {
+    try {
+      const resp = await fetch(`${WEB}/internal/pending`);
+      if (resp.status === 200) {
+        const url = (await resp.text()).trim();
+        if (url) {
+          console.log('[bot] 收到报告，访问中:', url);
+          await visit(url);
+          console.log('[bot] 访问完成');
+        }
+      }
+    } catch (e) {
+      console.log('[bot] error:', e.message, e.cause && e.cause.message ? '(' + e.cause.message + ')' : '');
+    }
+    await sleep(2000);
+  }
+}
+
+main();

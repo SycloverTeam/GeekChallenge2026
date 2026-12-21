@@ -1,0 +1,71 @@
+# 本地一键跑全套：web + bot。
+#
+# 挑战依赖 app / laoda 两个 host（laoda 只能靠抓包发现），所以本地也必须有两个域名：
+#   1) 先跑一次 deploy\local-hosts.ps1（右键 -> 以管理员身份运行）
+#   2) docker compose -f docker-compose.local.yml up -d --build
+#   3) 浏览器打开 http://app.samesite.test:18002
+#
+# 域名必须落在同一个可注册域下（app.samesite.test / laoda.samesite.test 同属
+# samesite.test）。别改成 app.local / cms.local：.local 不是可注册父域，两个
+# 名字会变成两个 site，SameSite=Strict 的会话 cookie 就不会在 WS 握手里带上。
+#
+# 没带 llm 服务（本地没有 models/ 目录，LLM_URL 留空 -> 走内置规则应答）。
+
+services:
+  web:
+    build: ./web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18002:18002"
+    # 容器内同时听 80 和 18002：80 给 bot 走容器网别名，
+    # 18002 给本机浏览器（bot 收到的报告 URL 里带的就是这个端口）
+    command:
+      - gunicorn
+      - -k
+      - gevent
+      - -w
+      - "1"
+      - --timeout
+      - "120"
+      - -b
+      - 0.0.0.0:80
+      - -b
+      - 0.0.0.0:18002
+      - app:app
+    environment:
+      - ADMIN_PASS=${ADMIN_PASS:-admin_secret_pw}
+      - LLM_URL=${LLM_URL:-}
+      - LLM_MODEL=${LLM_MODEL:-qwen2.5-0.5b-instruct}
+      # 本地才打印 laoda 后台凭据到日志；生产 compose 不设此项 -> 不落任何密钥
+      - LOCAL_DEBUG=1
+    volumes:
+      # 本地 flag 文件，等价于平台往容器里注入的 /flag
+      - ./flag:/flag:ro
+      # 本地复现省去重建镜像：直接挂源码（DockerHub 拉不到基镜像时尤其有用）
+      - ./web/app.py:/app/app.py:ro
+      # sentinel 真产物（sdk.js / loader / frame / chunk），跟 app.py 一样挂进去免重建
+      - ./web/assets:/app/assets:ro
+    networks:
+      default:
+        aliases:
+          - "app.${LOCAL_DOMAIN:-samesite.test}"
+          - "laoda.${LOCAL_DOMAIN:-samesite.test}"
+          - "auth.${LOCAL_DOMAIN:-samesite.test}"
+          - "sentinel.${LOCAL_DOMAIN:-samesite.test}"
+
+  bot:
+    build: ./bot
+    restart: unless-stopped
+    environment:
+      # 带上端口：bot 在容器网内也要按 18002 直连 web
+      - BASE_DOMAIN=${LOCAL_DOMAIN:-samesite.test}:18002
+      - ADMIN_PASS=${ADMIN_PASS:-admin_secret_pw}
+      - WEB_URL=http://web
+    extra_hosts:
+      # 选手在本机跑 solve.py 时监听 9000，用来收 flag
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # 同 web：直接挂源码，免重建镜像
+      - ./bot/bot.js:/app/bot.js:ro
+    depends_on:
+      - web

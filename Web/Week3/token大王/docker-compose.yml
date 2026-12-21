@@ -1,0 +1,58 @@
+services:
+  web:
+    build: ./web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18002:80"
+    environment:
+      # 留空则由 web 去读 /flag（平台注入）；平台也可直接给 FLAG 环境变量
+      - FLAG=${FLAG:-}
+      - ADMIN_PASS=${ADMIN_PASS}
+      - LLM_URL=${LLM_URL:-}
+      - LLM_MODEL=${LLM_MODEL:-qwen2.5-0.5b-instruct}
+    networks:
+      default:
+        # 让 bot 在容器网内直接把兄弟域名解析到 web，避免绕公网
+        aliases:
+          - "app.${BASE_DOMAIN}"
+          - "laoda.${BASE_DOMAIN}"
+          - "auth.${BASE_DOMAIN}"
+          - "sentinel.${BASE_DOMAIN}"
+
+  # 本地最小 LLM：llama.cpp CPU 版（镜像 839MB；ollama 官方镜像带 CUDA 运行库要 3.5G）
+  # 模型 qwen2.5-0.5B-Instruct Q4_K_M，约 469MB
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    restart: unless-stopped
+    volumes:
+      - ./models:/models:ro
+    command:
+      - -m
+      - /models/qwen2.5-0.5b-instruct-q4_k_m.gguf
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --alias
+      - qwen2.5-0.5b-instruct
+      - -c
+      - "1024"
+      - -t
+      - "2"
+      - -np
+      - "1"
+    # 内存只有 3.5G，给个上限兜底，免得跑飞把 web/bot 一起拖死
+    mem_limit: 1g
+
+  bot:
+    build: ./bot
+    restart: unless-stopped
+    environment:
+      - BASE_DOMAIN=${BASE_DOMAIN}
+      - ADMIN_PASS=${ADMIN_PASS}
+      - WEB_URL=http://web
+    extra_hosts:
+      # 选手自建的接收服务器（本机跑 solve.py 时监听 9000）
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - web

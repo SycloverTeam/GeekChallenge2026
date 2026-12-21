@@ -1,0 +1,35 @@
+# CTF+ 单镜像打包：web(gunicorn) + bot(chromium) 同容器双进程。
+# 平台（ctfplus）一个实例通常只跑一个容器、暴露一个端口，所以必须合成一个镜像。
+#
+# 构建（在仓库根目录，context 必须是仓根）：
+#   docker build -f Dockerfile.ctfplus -t <dockerhub用户>/samesite-xss:latest .
+FROM python:3.11-slim
+
+# bot 需要 node + chromium（用发行版自带的 chromium，比 puppeteer 内置那份小很多）
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        nodejs npm chromium ca-certificates fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# ---- 依赖先装（稳定、不常变）----
+COPY bot/package.json ./bot/package.json
+RUN cd bot && npm install --registry=https://registry.npmmirror.com
+
+COPY web/requirements.txt .
+RUN pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt
+
+# ---- 应用文件放最后：以后改 app.py 只重建这几层，不会重跑 npm/pip ----
+COPY bot/bot.js ./bot/bot.js
+COPY web/app.py .
+COPY web/assets ./assets
+
+COPY deploy/ctfplus/start.sh /start.sh
+COPY deploy/ctfplus/forward.py /forward.py
+RUN chmod +x /start.sh
+
+# 单域多端口形态：80=app 81=laoda 82=auth 83=sentinel（81-83 由 forward.py 转发到 80）。
+# 四个都必须 EXPOSE：ctf+ 只路由「已声明」的端口，少声明哪个哪个就 502（2026-10-08 实测）。
+# 代价是平台会把四条「容器地址」都列出来（藏不住）。
+EXPOSE 80 81 82 83
+CMD ["/start.sh"]
