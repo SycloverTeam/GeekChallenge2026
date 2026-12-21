@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    ports:
+      - "18001:80"
+    environment:
+      - FLAG=SYC{ph4r_d3s3r14l1z4t10n_m4st3r}
